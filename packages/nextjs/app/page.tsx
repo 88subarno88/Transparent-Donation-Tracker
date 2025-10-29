@@ -105,7 +105,7 @@ const Home = () => {
           <h1 className="text-center mb-6">
             <span className="block text-3xl md:text-4xl font-bold text-primary mb-2">Transparent Donation Tracker</span>
             <span className="block text-5xl md:text-6xl font-black bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              DAO/NGO Project
+              NGO Project
             </span>
           </h1>
 
