@@ -35,6 +35,7 @@ contract TransparentDonation {
         emit DonationReceived(msg.sender, msg.value, block.timestamp);
     }
 
+    // UPDATED: Now requires proof hash
     function logExpense(uint _amount, string memory _purpose, string memory _proofHash) external {
         require(msg.sender == owner, "Only the owner can log expenses");
         require(_amount <= address(this).balance, "Insufficient funds in contract");

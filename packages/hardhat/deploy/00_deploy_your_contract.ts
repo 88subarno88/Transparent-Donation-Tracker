@@ -1,30 +1,38 @@
 import { HardhatRuntimeEnvironment } from "hardhat/types";
 import { DeployFunction } from "hardhat-deploy/types";
-import { Contract } from "ethers";
+// Import 'Contract' is not strictly needed here but kept for context.
+// import { Contract } from "ethers";
 
 /**
- * Deploys a contract named "TransparentDonation"
+ * Deploys the "TransparentDonation" contract.
+ * This script is executed by `yarn deploy` or `yarn deploy --network [testnet]`.
  *
  * @param hre HardhatRuntimeEnvironment object.
  */
-const deployYourContract: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
+const deployTransparentDonation: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
+  // Get the deployer account and the deploy function from Hardhat Runtime Environment
   const { deployer } = await hre.getNamedAccounts();
   const { deploy } = hre.deployments;
 
+  console.log("Starting deployment of TransparentDonation...");
+
+  // Deploy the contract
   await deploy("TransparentDonation", {
     from: deployer,
+    // FIX 1: The TransparentDonation contract constructor takes NO arguments.
+    args: [],
     log: true,
+    // autoMine speeds up deployment on local networks
     autoMine: true,
   });
 
+  // FIX 2: All extraneous code (like const yourContract = ... and console.log(yourContract.greeting()))
+  // has been removed to prevent linting and runtime errors.
 
-  const yourContract = await hre.ethers.getContract<Contract>("TransparentDonation", deployer);
-  
-
-  // console.log("👋 Initial greeting:", await yourContract.greeting()); 
+  console.log("TransparentDonation deployed successfully.");
 };
 
-export default deployYourContract;
+export default deployTransparentDonation;
 
-
-deployYourContract.tags = ["TransparentDonation"];
+// FIX 3: Set the tag to match your contract name
+deployTransparentDonation.tags = ["TransparentDonation"];
